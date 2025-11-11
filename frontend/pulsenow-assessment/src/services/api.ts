@@ -1,4 +1,3 @@
-// src/services/api.ts
 import axios from "axios";
 
 const API_URL = "http://localhost:3000/api";
@@ -7,7 +6,6 @@ const api = axios.create({
   baseURL: API_URL,
 });
 
-// ✅ Inject token automatically
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -16,11 +14,9 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// ✅ Auth
 export const loginRequest = (email: string, password: string) =>
   api.post("/auth/login", { email, password });
 
-// ✅ Products
 export const getProductsRequest = (page = 1, limit = 12, filters = {}) =>
   api.get("/products", {
     params: { page, limit, ...filters },

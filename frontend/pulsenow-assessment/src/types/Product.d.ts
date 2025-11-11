@@ -1,5 +1,3 @@
-//TODO - Finish Product Interface
-
 export interface Product {
   id: string;
   name: string;
